@@ -129,7 +129,6 @@ function displaySpaces(searchPattern = "") {
             <div class="space-tags">
                 <span class="tag">${space.crowd}</span>
                 <span class="tag">${space.attendees}</span>
-                <span class="tag">${space.busy}</span>
                 <span class="tag">${space.sound}</span>
                 <span class="tag">${space.light}</span>
             </div>
