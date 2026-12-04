@@ -18,15 +18,96 @@ const studySpaces = [
         sound: "Loud",
         light: "Bright",
         image: "../assets/cafe.jpg"
+    },
+    {
+        name: "Library Group Study Room",
+        location: "Library Floor 2",
+        availability: "Available",
+        attendees: "Group",
+        crowd: "Moderately busy",
+        sound: "Quiet",
+        light: "Natural light",
+        image: ""
+    },
+    {
+        name: "CMP Common Room",
+        location: "CMP Building",
+        availability: "Available",
+        attendees: "Group",
+        crowd: "Not too busy",
+        sound: "Moderate",
+        light: "Bright",
+        image: ""
+    },
+    {
+        name: "Postgraduate Café",
+        location: "Postgraduate Building",
+        availability: "Available",
+        attendees: "Group",
+        crowd: "Not too busy",
+        sound: "Moderate",
+        light: "Dim",
+        image: ""
+    },
+    {
+        name: "Undergraduate Study Area",
+        location: "Undergraduate Building",
+        availability: "Available",
+        attendees: "Solo",
+        crowd: "Not too busy",
+        sound: "Quiet",
+        light: "Natural light",
+        image: ""
+    },
+    {
+        name: "TPSC 0.02 POD A",
+        location: "TPSC Building",
+        availability: "Available",
+        attendees: "Group",
+        crowd: "Not too busy",
+        sound: "Moderate",
+        light: "Natural light",
+        image: ""
+    },
+    {
+        name: "TPSC 0.02 POD B",
+        location: "TPSC Building",
+        availability: "Available",
+        attendees: "Group",
+        crowd: "Not too busy",
+        sound: "Moderate",
+        light: "Natural light",
+        image: ""
     }
 ];
 
 const container = document.getElementById("spaceContainer");
+const searchInput = document.getElementById("spaceSearch");
+const searchStatus = document.getElementById("searchStatus");
 
-function displaySpaces() {
+function displaySpaces(searchPattern = "") {
     container.innerHTML = "";
 
-    studySpaces.forEach(space => {
+    let matchingSpaces = studySpaces;
+    if (searchPattern) {
+        let locationRegex;
+        try {
+            locationRegex = new RegExp(searchPattern, "i");
+        } catch {
+            searchInput.setAttribute("aria-invalid", "true");
+            searchStatus.textContent = "Invalid regular expression. Check your search pattern.";
+            return;
+        }
+
+        matchingSpaces = studySpaces.filter(space => locationRegex.test(space.location));
+    }
+
+    searchInput.removeAttribute("aria-invalid");
+    searchStatus.textContent = searchPattern
+        ? `${matchingSpaces.length} study spaces match that location.`
+        : `Showing all ${matchingSpaces.length} study spaces.`;
+
+    matchingSpaces.forEach(space => {
         const card = document.createElement("div");
 
         card.classList.add("space-card");
@@ -38,7 +119,7 @@ function displaySpaces() {
                     <p>${space.location}</p>
                 </div>
 
-                <span class="availability">
+                <span class="availability ${space.availability === "Unavailable" ? "availability--unavailable" : ""}">
                     ${space.availability}
                 </span>
             </div>
@@ -46,6 +127,7 @@ function displaySpaces() {
             <img src="${space.image}" class="space-image">
 
             <div class="space-tags">
+                <span class="tag">${space.crowd}</span>
                 <span class="tag">${space.attendees}</span>
                 <span class="tag">${space.busy}</span>
                 <span class="tag">${space.sound}</span>
@@ -59,3 +141,7 @@ function displaySpaces() {
 }
 
 displaySpaces();
+
+searchInput.addEventListener("input", () => {
+    displaySpaces(searchInput.value.trim());
+});
