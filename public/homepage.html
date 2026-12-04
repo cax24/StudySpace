@@ -16,14 +16,23 @@
     <nav class="nav-bar">
         <ul>
             <li><a href="filterpage.html">Filter</a></li>
-            <li><a href="favourites.html">favourites</a></li>
-            <input type="text" placeholder="Search...">
+            <li><a href="favourites.html">Favourites</a></li>
+            <li>
+                <input
+                    type="text"
+                    id="spaceSearch"
+                    aria-label="Search locations"
+                    placeholder="Search Locations e.g. Library, Cafe"
+                >
+            </li>
             
         </ul>
     </nav>
 
 
 
+    <main>
+    <p id="searchStatus" class="search-status" role="status" aria-live="polite"></p>
     <div class="space-container" id="spaceContainer">
     </div>
 </main>

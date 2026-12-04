@@ -4,7 +4,7 @@ const studySpaces = [
         location: "Library Floor 1",
         availability: "Available",
         attendees: "Solo",
-        busy: "Not too busy",
+        crowd: "Not too busy",
         sound: "Quiet",
         light: "Natural light",
         image: "../assets/library.jpg"
@@ -14,7 +14,7 @@ const studySpaces = [
         location: "Cafeteria",
         availability: "Unavailable",
         attendees: "Group",
-        busy: "Very busy",
+        crowd: "Busy",
         sound: "Loud",
         light: "Bright",
         image: "../assets/cafe.jpg"
