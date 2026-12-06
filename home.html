@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudySpace – Home</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+
+    <header>
+      <div class="account-bar">
+        <span id="user-email"></span>
+        <button type="button" id="logout-btn" class="link-btn">Log out</button>
+      </div>
+      <h1 class="app-title">Study Space</h1>
+
+      <!-- Nav Bar -->
+      <nav id="toolbar" class="toolbar" aria-label="Main controls">
+        <button type="button" id="filters-btn" class="toolbar-btn">Filters</button>
+        <button type="button" id="favourites-btn" class="toolbar-btn" aria-pressed="false">Fav ✦</button>
+        <button type="button" id="search-btn" class="toolbar-btn">Search </button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Search bar-->
+      <form id="search-form" class="search-bar" hidden>
+        <label for="search-input" class="visually-hidden">Search study spaces</label>
+        <input type="search" id="search-input" class="text-input"
+               placeholder="Search by name, building or keyword">
+      </form>
+
+      <!-- results and card locations  -->
+      <section id="list-view">
+        <div id="results-bar" class="results-bar" hidden>
+          <button type="button" id="reset-btn" class="back-btn"
+                  aria-label="Clear everything and show all spaces">⬅</button>
+          <p id="results-count"></p>
+        </div>
+
+        <div id="space-list" class="card-list"></div>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <p id="empty-message"></p>
+          <button type="button" id="empty-clear-btn" class="small-btn">Show all study spaces</button>
+        </div>
+
+
+      </section>
+
+      <!-- filters -->
+      <section id="filter-view" class="filter-panel" hidden>
+        <div class="filter-header">
+          <button type="button" id="filter-back-btn" class="back-btn" aria-label="Close filters">⬅</button>
+          <h2>filter</h2>
+        </div>
+
+        <form id="filter-form">
+          <label for="filter-search" class="visually-hidden">Search location</label>
+          <input type="search" id="filter-search" class="text-input" placeholder="search location ">
+
+          <div class="filter-section">
+            <h3><label for="attendees-input">Attendees</label></h3>
+            <input type="number" id="attendees-input" class="text-input" min="1" max="100"
+                   placeholder="How many people? e.g. 1">
+            <p class="hint">1 person = solo spaces. 2 or more = group spaces that fit your group.</p>
+          </div>
+
+          <div class="filter-section">
+            <h3>sound</h3>
+            <div class="chip-group" id="sound-chips">
+              <button type="button" class="chip" data-value="silent" aria-pressed="false">silent</button>
+              <button type="button" class="chip" data-value="quiet" aria-pressed="false">quiet</button>
+              <button type="button" class="chip" data-value="collaborative" aria-pressed="false">collaborative</button>
+              <button type="button" class="chip" data-value="social" aria-pressed="false">social</button>
+            </div>
+          </div>
+
+          <div class="filter-section">
+            <h3>light</h3>
+            <div class="chip-group" id="light-chips">
+              <button type="button" class="chip" data-value="dim" aria-pressed="false">dim</button>
+              <button type="button" class="chip" data-value="natural" aria-pressed="false">natural</button>
+              <button type="button" class="chip" data-value="bright" aria-pressed="false">bright</button>
+            </div>
+          </div>
+
+          <div class="filter-section">
+            <h3>amenities</h3>
+            <button type="button" id="amenities-toggle" class="dropdown-toggle" aria-expanded="false">
+              <span id="amenities-summary">Select amenities</span>
+              <span id="amenities-arrow" class="dropdown-arrow">▼</span>
+            </button>
+            <div id="amenities-box" class="amenity-list-box" hidden>
+              <label class="amenity-option"><input type="checkbox" value="Whiteboard Wall">Whiteboard Wall</label>
+              <label class="amenity-option"><input type="checkbox" value="Adjustable Table">Adjustable Table</label>
+              <label class="amenity-option"><input type="checkbox" value="Display Screen">Display Screen</label>
+              <label class="amenity-option"><input type="checkbox" value="HDMI port">HDMI port</label>
+              <label class="amenity-option"><input type="checkbox" value="USBC port">USBC port</label>
+              <label class="amenity-option"><input type="checkbox" value="Desktop + PC Monitor">Desktop + PC Monitor</label>
+              <label class="amenity-option"><input type="checkbox" value="Charging Station">Charging Station</label>
+              <label class="amenity-option"><input type="checkbox" value="Water Cooler">Water Cooler</label>
+              <label class="amenity-option"><input type="checkbox" value="Printer">Printer</label>
+            </div>
+          </div>
+
+          <button type="submit" class="pill-btn">Apply Filters</button>
+          <button type="button" id="clear-filters-btn" class="pill-btn secondary">Clear Filters</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- data.js must come first: app.js uses the studySpaces list from it -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
