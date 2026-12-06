@@ -1,18 +1,42 @@
 
-const loginForm = document.getElementById("loginForm");
+const EMAIL_KEY ="studyspace_email";
 
-loginForm.addEventListener("submit", function(event) {
-    
-    
-    //stops form from refreshing the page
+const loginForm= document.getElementById("login-form");
+const emailInput= document.getElementById("email");
+const emailError= document.getElementById("email-error");
+
+//skip login if user already logged in 
+
+if(localStorage.getItem(Email_KEY)!==null){
+    window.location.replace("home.html");
+}
+
+//checks email is right abc@abc.abc 
+function isValidEmail(email){
+    const pattern=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return pattern.test(email);
+}
+
+
+function handleLogin(event){
     event.preventDefault();
 
-    const userEmail = document.getElementById("userEmail").value;
+    const email =emailInput.value.trim();
 
-    if(userEmail.trim()!== ""){
-
-        //redirect to homepage 
-        window.location.href= "public/homepage.html";
+    if (!isValidEmail(email)){
+        emailError.textContent="please enter a valid email address, e.g. abc24@uea.ac.uk";
+        emailError.hidden=false;
+        return;
     }
-});
+
+    localStorage.setItem(Email_KEY,email) 
+    window.location.href="home.html";
+}
+
+function hideError(){
+    emailError.hidden=true;
+}
+
+loginForm.addEventListener("submit",handleLogin);
+emailInput.addEventListener("input",hideError);
 
