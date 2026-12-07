@@ -24,7 +24,7 @@ function handleLogin(event) {
   const email = emailInput.value.trim();
 
   if (!isValidEmail(email)) {
-    emailError.textContent = "Please enter a valid email address, e.g. student@uuu.ac.uk";
+    emailError.textContent = "Please enter a valid email address, e.g. abc24@uea.ac.uk";
     emailError.hidden = false;
     return; 
   }
