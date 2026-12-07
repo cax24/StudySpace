@@ -92,7 +92,7 @@ function matchesSearch(space) {
 
   const allText = [
     space.name, space.type, space.building, space.location,
-    space.studyType, space.activity, space.noise, space.light,
+    space.activity,space.studyType, space.noise, space.light,
     getLightLabel(space.light), space.description,
     space.amenities.join(" ")
   ].join(" ").toLowerCase();
@@ -161,7 +161,7 @@ function createCard(space, isFavourite) {
   card.className = "card";
 
   //tags: solo/group, how busy, noise, lighting
-  const tags = [space.studyType, space.activity, space.noise, getLightLabel(space.light)];
+  const tags = [space.activity,space.studyType, space.noise, getLightLabel(space.light)];
   let tagsHtml = "";
   for (const tag of tags) {
     tagsHtml += '<li class="tag">' + tag + "</li>";
