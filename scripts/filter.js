@@ -34,7 +34,7 @@ function showFilteredSpaces() {
         const amenities = document.createElement("p");
         amenities.textContent = `Amenities: ${space.amenities.join(", ")}`;
 
-        card.append(name, location, details, amenities);
+        card.append(name, location, details, amenities, createFavouriteButton(space));
         filterResults.append(card);
     });
 

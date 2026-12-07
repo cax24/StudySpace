@@ -1,4 +1,4 @@
-/*--------------Login Page-----------------------------*/
+/*login*/
 .login-header{
     text-align: center;
 }
@@ -42,7 +42,7 @@ textarea {
 
 
 
-/*--------------Home Page-----------------------------*/
+/*home page*/
 
 #homePage-header{
     text-align: center;
@@ -59,6 +59,45 @@ textarea {
 .nav-bar {
   background-color: #F2EFE7;
   border-block: 1px solid #3368A0;
+}
+
+.has-floating-nav {
+  padding-bottom: 96px;
+}
+
+.nav-bar.floating-nav {
+  position: fixed;
+  z-index: 1000;
+  left: 50%;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  width: min(540px, calc(100% - 32px));
+  box-sizing: border-box;
+  transform: translateX(-50%);
+  border: 2px solid #3368A0;
+  border-radius: 16px;
+  background-color: #F2EFE7;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+}
+
+.nav-bar.floating-nav ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: none;
+  padding: 8px;
+  gap: 8px;
+}
+.nav-bar a:hover{
+  background-color: #C8DFDB;
+  text-decoration: none;
+}
+.nav-bar.floating-nav a[aria-current="page"] {
+  background-color: #C8DFDB;
+}
+
+.home-search {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px 20px;
 }
 
 .idk{
@@ -114,12 +153,14 @@ border: #3368A0
 }
 
 .nav-bar a:focus-visible,
-.nav-bar input:focus-visible {
+.nav-bar input:focus-visible,
+.home-search input:focus-visible {
   outline: 3px solid #66A3BF;
   outline-offset: 3px;
 }
 
-.nav-bar input[type=text] {
+.nav-bar input[type=text],
+.home-search input[type=text] {
   box-sizing: border-box;
   min-height: 44px;
   min-width: 220px;
@@ -242,8 +283,29 @@ border: #3368A0
   margin: 0 0 8px;
 }
 
+.favourite-button {
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 2px solid #3368A0;
+  border-radius: 8px;
+  background-color: #fff;
+  color: #254E77;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
 
-/*-----------homePage----------------*/
+.favourite-button[aria-pressed="true"] {
+  background-color: #C8DFDB;
+}
+
+.favourite-button:focus-visible {
+  outline: 3px solid #0B3A66;
+  outline-offset: 3px;
+}
+
+
+/*homePage*/
 .space-container {
     display: flex;
     flex-direction: column;
@@ -289,7 +351,7 @@ border: #3368A0
     flex: 0 0 auto;
     padding: 6px 10px;
     border: 1px solid #146c2e;
-    border-radius: 999px;
+    border-radius: 99px;
     background-color: #e8f5e9;
     color: #145a26;
     font-size: 0.875rem;
@@ -355,7 +417,12 @@ border: #3368A0
     justify-content: center;
   }
 
-  .nav-bar input[type=text] {
+  .nav-bar.floating-nav ul {
+    align-items: stretch;
+  }
+
+  .nav-bar input[type=text],
+  .home-search input[type=text] {
     width: 100%;
     min-width: 0;
   }

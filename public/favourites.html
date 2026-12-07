@@ -9,14 +9,28 @@
     <link rel="stylesheet" href="../style.css">
 </head>
 
-<body>
+<body class="has-floating-nav">
 
-    <h1  id="homePage-header"><a href="homepage.html">StudySpace</a></h1>
+    <h1  id="homePage-header" class="nav-bar"><a href="homepage.html">StudySpace</a></h1>
 
-    <nav class="nav-bar">
+    <nav class="nav-bar floating-nav" aria-label="Primary navigation">
         <ul>
+            <li><a href="homepage.html">⌂</a></li>
+            <li><a href="favourites.html" aria-current="page">Favourites</a></li>
             <li><a href="filterpage.html">Filter</a></li>
-            <input type="text" placeholder="Search...">
-            
+           
+
         </ul>
     </nav>
+
+    <main>
+        <h2 class="filter-container">Favourite study spaces</h2>
+        <p id="favouritesStatus" class="search-status" role="status" aria-live="polite"></p>
+        <div id="favouritesContainer" class="space-container"></div>
+    </main>
+
+    <script src="../scripts/studySpaces.js"></script>
+    <script src="../scripts/favourites.js"></script>
+    <script src="../scripts/favourites-page.js"></script>
+</body>
+</html>

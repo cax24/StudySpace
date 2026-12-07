@@ -6,13 +6,15 @@
     <title>Filter study spaces</title>
     <link rel="stylesheet" href="../style.css">
 </head>
-<body>
-    <h1 id="homePage-header"><a href="homepage.html">StudySpace</a></h1>
+<body class="has-floating-nav">
+    <h1 id="homePage-header" class="nav-bar"><a href="homepage.html">StudySpace</a></h1>
 
-    <nav class="nav-bar" aria-label="Primary navigation">
+    <nav class="nav-bar floating-nav" aria-label="Primary navigation">
         <ul>
-            <li><a href="Favourites.html">Favourites</a></li>
-            <li><a href="Filterpage.html">Filter</a></li>
+            <li><a href="homepage.html">⌂</a></li>
+            <li><a href="favourites.html">Favourites</a></li>
+            <li><a href="filterpage.html" aria-current="page">Filter</a></li>
+            
         </ul>
     </nav>
 
@@ -29,12 +31,16 @@
                         <span>Quiet</span>
                     </label>
                     <label class="filter-option">
-                        <input type="checkbox" name="sound" value="Loud">
-                        <span>Loud</span>
+                        <input type="checkbox" name="sound" value="Social">
+                        <span>Social</span>
                     </label>
                     <label class="filter-option">
                         <input type="checkbox" name="sound" value="Silent">
                         <span>Silent</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" name="sound" value="Collaborative">
+                        <span>Collaborative</span>
                     </label>
                 </div>
             </fieldset>
@@ -43,8 +49,17 @@
                 <legend>Lighting</legend>
                 <div class="filter-options">
                     <label class="filter-option">
-                        <input type="checkbox" name="lighting" value="Natural light">
-                        <span>Natural lighting</span>
+                        <input type="checkbox" name="lighting" value="Natural Light">
+                        <span>Natural Lighting</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" name="lighting" value="Dim">
+                        <span>Dim</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" name="lighting" value="Bright">
+                        <span>Bright</span>
+                    </label>
                     </label>
                 </div>
             </fieldset>
@@ -53,17 +68,38 @@
                 <legend>Amenities</legend>
                 <div class="filter-options">
                     <label class="filter-option">
-                        <input type="checkbox" name="amenities" value="Presenting board">
-                        <span>Presenting board</span>
+                        <input type="checkbox" name="amenities" value="Whiteboard Wall">
+                        <span>Whiteboard Wall</span>
                     </label>
                     <label class="filter-option">
-                        <input type="checkbox" name="amenities" value="Table">
-                        <span>Table</span>
+                        <input type="checkbox" name="amenities" value="Adjustable Table">
+                        <span>Adjustable Table</span>
                     </label>
                     <label class="filter-option">
-                        <input type="checkbox" name="amenities" value="Plugs">
-                        <span>Plugs</span>
+                        <input type="checkbox" name="amenities" value="HDMI port">
+                        <span>HDMI port</span>
                     </label>
+                    <label class="filter-option">
+                        <input type="checkbox" name="amenities" value="USBC port">
+                        <span>USBC port</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" name="amenities" value="Desktop + PC Monitor">
+                        <span>Desktop + PC Monitor</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" name="amenities" value="Charging Station">
+                        <span>Charging Station</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" name="amenities" value="Water Cooler">
+                        <span>Water Cooler</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" name="amenities" value="Printer">
+                        <span>Printer</span>
+                    </label>
+                   
                 </div>
             </fieldset>
 
@@ -78,6 +114,7 @@
     </main>
 
     <script src="../scripts/studySpaces.js"></script>
+    <script src="../scripts/favourites.js"></script>
     <script src="../scripts/filter.js"></script>
 </body>
 </html>
