@@ -1,5 +1,5 @@
 
-// The name ("key") we save the email under in localStorage
+
 const EMAIL_KEY = "studyspace_email";
 
 const loginForm = document.getElementById("login-form");

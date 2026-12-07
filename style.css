@@ -1,16 +1,11 @@
 
-
-/* Colours defined once as CSS variables, then reused with var(...) */
-:root {
-  --ink: #111111;
-  --muted: #555555;
-  --grey-border: #6f6f6f;
-  --grey-card: #eef0f2;
-  --grey-tag: #b3b3b3;
-  --grey-chip: #dcdcdc;
-  --grey-image: #b5b5b5;
-  --white: #ffffff;
-}
+/* 
+navy #173B63 : text and borders 
+primary blue #3478C8: sub-titles,pills, toolbar, input borders 
+pale blue #EAF3FC: cards and filter panel 
+soft blue #8DBBE8: tags 
+white: unselected chips 
+light grey #F3F5F8: image placeholder */
 
 * { box-sizing: border-box; }
 
@@ -20,8 +15,8 @@
 body {
   margin: 0;
   font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
-  color: var(--ink);
-  background: var(--white);
+  color: #173B63;
+  background: #F3F5F8;
   line-height: 1.3;
 }
 
@@ -29,7 +24,7 @@ h1, h2, h3, p { margin: 0; }
 ul { margin: 0; padding: 0; list-style: none; }
 button, input { font: inherit; color: inherit; }
 
-/* Hidden visually but still read by screen readers */
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -39,8 +34,7 @@ button, input { font: inherit; color: inherit; }
 }
 
 /* ---------- Page width ---------- */
-.container { max-width: 480px; margin: 0 auto; padding: 16px 16px 40px; }
-@media (min-width: 700px) { .container { max-width: 700px; } }
+.container { max-width: 900px; margin: 0 auto; padding: 16px 40px 40px; }
 
 /* ---------- Header ---------- */
 .account-bar {
@@ -49,7 +43,7 @@ button, input { font: inherit; color: inherit; }
   gap: 8px;
   margin-bottom: 8px;
   font-size: 13px;
-  color: var(--muted);
+  color: #173B63;
 }
 .link-btn {
   background: none;
@@ -60,12 +54,14 @@ button, input { font: inherit; color: inherit; }
 }
 
 .app-title {
-  border: 2px solid var(--grey-border);
+  border: 2px solid #173B63;
   border-radius: 999px;
+  background: white;
   padding: 10px 16px;
   text-align: center;
   font-size: 24px;
   font-weight: normal;
+  margin-bottom: 8px;
 }
 
 .toolbar {
@@ -75,56 +71,65 @@ button, input { font: inherit; color: inherit; }
   margin: 14px 0;
 }
 .toolbar-btn {
-  border: 2px solid var(--grey-border);
-  background: var(--white);
+  border: 2px solid #3478C8;
+  background: white;
   padding: 10px 6px;
   font-size: 18px;
   cursor: pointer;
 }
 .toolbar-btn:hover,
-.toolbar-btn.is-active { background: var(--grey-card); }
+.toolbar-btn.is-active { background: #EAF3FC; }
 
 /* ---------- Inputs and buttons ---------- */
 .text-input {
   width: 100%;
-  border: 2px solid var(--ink);
+  border: 2px solid #173B63;
   border-radius: 6px;
   padding: 10px 12px;
-  background: var(--white);
+  background: white;
   font-size: 16px;
 }
 .small-btn {
-  border: 2px solid var(--ink);
+  border: 2px solid #173B63;
   border-radius: 999px;
-  background: var(--white);
+  background: white;
   padding: 8px 18px;
   cursor: pointer;
 }
 .pill-btn {
   display: block;
-  width: 70%;
+  width: 50%;
   margin: 16px auto 0;
-  border: 2px solid var(--ink);
-  border-radius: 999px;
-  background: var(--white);
+  border: 2px solid #173B63;
+  
+  background: #173B63;
+  color: white;
   padding: 16px;
   font-size: 22px;
   cursor: pointer;
 }
-.pill-btn.secondary { width: 50%; padding: 10px; font-size: 16px; }
+.pill-btn:hover { background: #3478C8; }
+.pill-btn.secondary {
+  width: 50%;
+  padding: 10px;
+  font-size: 16px;
+  background: white;
+  color: #173B63;
+}
+.pill-btn.secondary:hover { background: #EAF3FC; }
 .back-btn {
   width: 46px;
   height: 40px;
   border: 0;
   border-radius: 6px;
-  background: var(--grey-tag);
+  background: #8DBBE8;
   font-size: 22px;
   cursor: pointer;
 }
 
 .search-bar { display: flex; gap: 8px; margin-bottom: 14px; }
 
-/* ---------- Results bar ("12 results found") ---------- */
+/* ---------- Results bar---------- */
 .results-bar {
   display: flex;
   align-items: center;
@@ -138,26 +143,32 @@ button, input { font: inherit; color: inherit; }
   text-decoration: underline;
 }
 
-/* ---------- Cards: one per line ---------- */
-.card-list { display: flex; flex-direction: column; gap: 18px; }
+/* ---------- Cards */
+.card-list { display: grid; grid-template-columns: 1fr; gap: 18px; }
 
 .card {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  border: 2px solid var(--ink);
+  border: 2px solid #173B63;
   border-radius: 10px;
-  background: var(--grey-card);
+  background: #EAF3FC;
   padding: 14px;
   cursor: pointer;
 }
-.card:hover { background: #e6e9ec; }
+.card:hover { background: #DCEBF9; }
 
-.card-header { display: flex; justify-content: space-between; gap: 10px; }
+.card-header { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: flex-start; 
+  gap: 10px; 
+ 
+}
 .card-title { font-size: 26px; font-weight: 500; line-height: 1.1; }
-.card-subtitle { font-size: 20px; color: var(--muted); margin-top: 2px; }
+.card-subtitle { font-size: 20px; color: #3478C8; margin-top: 2px; }
 
-/* Image on the left, tags on the right */
+/* Image on the left tags on the right */
 .card-body { display: grid; grid-template-columns: 1fr 124px; gap: 14px; }
 
 .image-wrap { position: relative; }
@@ -170,7 +181,7 @@ button, input { font: inherit; color: inherit; }
   justify-content: center;
   overflow: hidden;
   border-radius: 6px;
-  background: var(--grey-image);
+  background: #F3F5F8;
   font-size: 26px;
 }
 .image-box img {
@@ -181,7 +192,7 @@ button, input { font: inherit; color: inherit; }
   object-fit: cover;
 }
 
-/* Star: outline normally, solid black when saved (class "is-fav") */
+/* Star: outline normally solid blue when saved (class "is-fav") */
 .fav-btn {
   position: absolute;
   right: 6px;
@@ -198,27 +209,39 @@ button, input { font: inherit; color: inherit; }
   width: 100%;
   height: 100%;
   fill: none;
-  stroke: #000;
+  stroke: #173B63;
   stroke-width: 1.6;
   stroke-linejoin: round;
 }
-.fav-btn.is-fav svg { fill: #000; }
+.fav-btn.is-fav svg { fill: #3478C8; }
 
 .tag-panel {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 8px;
-  border: 2px solid var(--grey-border);
+  border: 2px solid #3478C8;
   border-radius: 8px;
   padding: 8px;
 }
 .tag {
-  background: var(--grey-tag);
+  background:#173B63;
+  color:white;
   border-radius: 8px;
   padding: 6px;
   font-size: 13px;
   text-align: center;
+}
+
+.tag.available {
+  background: #CFEFD8;
+  color: #14532D;
+  border: 1px solid #2E9E57;
+}
+.tag.unavailable {
+  background: #F9D4D4;
+  color: #7F1D1D;
+  border: 1px solid #D64545;
 }
 
 /* The ">" arrow turns to "^" when the card is open */
@@ -237,26 +260,27 @@ button, input { font: inherit; color: inherit; }
 .card-details {
   display: grid;
   gap: 4px;
-  border-top: 2px solid var(--grey-border);
-  padding-top: 12px;
+  padding: 12px;
   cursor: default;
+  background-color: white;
+  border-radius: 5px;
 }
 .card-details h3 { margin-top: 10px; font-size: 16px; }
 .card-details p { font-size: 16px; }
 .amenity-list { list-style: disc; padding-left: 22px; display: grid; gap: 4px; font-size: 17px; }
 .tip {
   margin-top: 10px;
-  border: 2px solid var(--ink);
+  border: 2px solid #173B63;
   border-radius: 8px;
-  background: var(--white);
+  background: white;
   padding: 10px;
 }
 
 /* ---------- Filter panel ---------- */
 .filter-panel {
-  border: 1px solid #bbbbbb;
+  border: 1px solid #8DBBE8;
   border-radius: 6px;
-  background: var(--grey-card);
+  background: #EAF3FC;
   padding: 14px;
 }
 .filter-header { position: relative; display: flex; justify-content: center; margin-bottom: 12px; }
@@ -265,19 +289,24 @@ button, input { font: inherit; color: inherit; }
 
 .filter-section { margin-top: 18px; }
 .filter-section h3 { margin-bottom: 8px; font-size: 26px; font-weight: 500; }
-.hint { margin-top: 6px; font-size: 13px; color: var(--muted); }
+.hint { margin-top: 6px; font-size: 13px; color: #3478C8; }
 
 .chip-group { display: flex; flex-wrap: wrap; gap: 12px; }
 .chip {
   border: 3px solid transparent;
   border-radius: 6px;
-  background: var(--grey-chip);
+  background: white;
   padding: 14px 18px;
   font-size: 14px;
   cursor: pointer;
 }
-/* Selected chip = thick black border (as in the design) */
-.chip[aria-pressed="true"] { border-color: #000; font-weight: 600; }
+/* Selected chip = primary blue + navy border */
+.chip[aria-pressed="true"] {
+  border-color: #173B63;
+  background: #3478C8;
+  color: white;
+  font-weight: 600;
+}
 
 .dropdown-toggle {
   display: flex;
@@ -285,55 +314,56 @@ button, input { font: inherit; color: inherit; }
   align-items: center;
   width: 100%;
   min-height: 56px;
-  border: 2px solid var(--ink);
+  border: 2px solid #173B63;
   border-radius: 6px;
-  background: var(--white);
+  background: white;
   padding: 12px;
   font-size: 16px;
   cursor: pointer;
 }
-.dropdown-arrow { color: var(--grey-tag); font-size: 28px; }
+.dropdown-arrow { color: #8DBBE8; font-size: 28px; }
 .amenity-list-box {
   display: grid;
   gap: 4px;
   margin-top: 4px;
-  border: 2px solid var(--ink);
+  border: 2px solid #173B63;
   border-radius: 6px;
-  background: var(--white);
+  background: white;
   padding: 8px;
 }
 .amenity-option { display: flex; align-items: center; gap: 10px; padding: 4px; font-size: 20px; }
 .amenity-option input { width: 22px; height: 22px; }
 
-/* ---------- Empty message and notes ---------- */
+
 .empty-state {
   display: grid;
   gap: 14px;
   justify-items: center;
-  border: 2px dashed var(--grey-border);
+  border: 2px solid #3478C8;
   border-radius: 10px;
-  background: var(--grey-card);
+  background: #EAF3FC;
   padding: 32px 16px;
   text-align: center;
   font-size: 18px;
 }
-.demo-note { margin-top: 20px; font-size: 13px; color: var(--muted); text-align: center; }
+.demo-note { margin-top: 20px; font-size: 13px; color: #3478C8; text-align: center; }
 
 /* ---------- Login page ---------- */
 .login { max-width: 420px; margin: 0 auto; padding: 60px 24px; text-align: center; }
 .login-brand { font-size: 44px; font-weight: 700; }
 .login-heading { margin-top: 40px; font-size: 40px; font-weight: 700; }
-.login-star { display: block; width: 52px; height: 52px; margin: 32px auto; fill: #000; }
+.login-star { display: block; width: 52px; height: 52px; margin: 32px auto; fill: #3478C8; }
 .login .text-input {
-  border: 3px solid var(--grey-border);
+  border: 3px solid #3478C8;
   padding: 16px;
   font-size: 22px;
   text-align: center;
 }
 .error-message { margin-top: 10px; font-size: 15px; color: #b00020; }
 
-/* ---------- Small phones ---------- */
+/* ---------- mobile view ---------- */
 @media (max-width: 380px) {
+  .container { padding: 16px 12px 40px; }
   .card-title { font-size: 22px; }
   .card-subtitle { font-size: 17px; }
   .card-body { grid-template-columns: 1fr 112px; }

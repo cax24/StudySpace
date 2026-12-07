@@ -176,7 +176,7 @@ function createCard(space, isFavourite) {
         '<h2 class="card-title">' + space.name + "</h2>" +
         '<p class="card-subtitle">' + space.type + "</p>" +
       "</div>" +
-      '<span class="tag">' + availableText + "</span>" +
+            '<span class="tag ' + availableText + '">' + availableText + "</span>" +
     "</div>" +
     '<div class="card-body">' +
       '<div class="image-wrap">' +
@@ -192,7 +192,6 @@ function createCard(space, isFavourite) {
       "<h3>Location</h3><p>" + space.building + " – " + space.location + "</p>" +
       "<h3>Study environment</h3><p>" + space.environment + "</p>" +
       "<h3>Opening hours</h3><p>" + space.hours + "</p>" +
-      "<h3>Seating</h3><p>" + space.seating + "</p>" +
       "<h3>Facilities and amenities</h3>" +
       '<ul class="amenity-list">' + amenitiesHtml + "</ul>" +
       tipHtml +
