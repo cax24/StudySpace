@@ -1,6 +1,8 @@
 /*login*/
 .login-header{
     text-align: center;
+    color: #3368A0;
+    margin: 20px;
 }
 
 #loginForm{
@@ -24,12 +26,17 @@
     width: 40%;
     height: 40px;
     border-radius: 5px;
-    border: 1px solid grey;
+    max-width: 960px;
+  margin: 0 auto;
+  padding: 20px 20px;
+  border: 2px solid #3368A0;
+  padding: 5px;
 }
 
 body{
-    background-color: #fff;
+    background-color: #F2EFE7;
     font-family: 'Inter', sans-serif;
+    color: #3368A0;
 }
 
 button,
@@ -152,7 +159,7 @@ border: #3368A0
 
 .nav-bar a:hover {
   background-color: #C8DFDB;
-  text-decoration: underline;
+  text-decoration: none;
 }
 
 .nav-bar a:focus-visible,
