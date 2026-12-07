@@ -258,6 +258,26 @@ button, input { font: inherit; color: inherit; }
 }
 .card.is-open .card-arrow { transform: rotate(-90deg); }
 
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 30px;
+}
+.compare-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+.compare-checkbox {
+  width: 18px;
+  height: 18px;
+  accent-color: #26507c;
+  cursor: pointer;
+}
+.compare-checkbox:disabled { cursor: not-allowed; }
+
 /* The part that appears when a card is clicked */
 .card-details {
   display: grid;
@@ -277,6 +297,62 @@ button, input { font: inherit; color: inherit; }
   background: white;
   padding: 10px;
 }
+
+.compare-bar {
+  position: fixed;
+  z-index: 5;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: min(520px, calc(100% - 24px));
+  padding: 10px 14px;
+  border: 2px solid #26507c;
+  border-radius: 10px;
+  background: white;
+  box-shadow: 0 4px 16px rgba(23, 59, 99, 0.25);
+}
+.compare-bar p { font-weight: 600; }
+.compare-bar .toolbar-btn { padding: 8px 18px; }
+
+.compare-dialog {
+  width: min(900px, calc(100% - 24px));
+  max-width: 900px;
+  max-height: 85vh;
+  padding: 20px;
+  border: 2px solid #26507c;
+  border-radius: 10px;
+  color: #26507c;
+}
+.compare-dialog::backdrop { background: rgba(15, 35, 55, 0.55); }
+.compare-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.compare-dialog-header h2 { font-size: 22px; font-weight: 500; }
+.compare-table-wrap { overflow-x: auto; }
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.compare-table th,
+.compare-table td {
+  min-width: 130px;
+  padding: 10px;
+  border: 1px solid #8DBBE8;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.compare-table thead th,
+.compare-table tbody th { background: #EAF3FC; }
+.compare-table tbody th { min-width: 110px; }
 
 /* ---------- Filter panel ---------- */
 .filter-panel {

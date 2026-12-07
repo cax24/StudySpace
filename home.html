@@ -46,6 +46,11 @@
           <p id="empty-message"></p>
           <button type="button" id="empty-clear-btn" class="small-btn">Show all study spaces</button>
         </div>
+
+        <div id="compare-bar" class="compare-bar" hidden>
+          <p id="compare-count" aria-live="polite"></p>
+          <button type="button" id="compare-btn" class="toolbar-btn">Compare</button>
+        </div>
       </section>
 
       <!-- filter -->
@@ -111,6 +116,19 @@
     </main>
   </div>
 
+  <dialog id="compare-dialog" class="compare-dialog" aria-labelledby="compare-title">
+    <div class="compare-dialog-header">
+      <h2 id="compare-title">Compare study spaces</h2>
+      <button type="button" id="compare-close-btn" class="small-btn">Close</button>
+    </div>
+    <div class="compare-table-wrap">
+      <table class="compare-table">
+        <caption class="visually-hidden">Details for the selected study spaces</caption>
+        <thead id="compare-table-head"></thead>
+        <tbody id="compare-table-body"></tbody>
+      </table>
+    </div>
+  </dialog>
   
   <script src="scripts/data.js"></script>
   <script src="scripts/app.js"></script>

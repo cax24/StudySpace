@@ -10,6 +10,7 @@ let selectedSounds = [];
 let selectedLights = [];        
 let selectedAmenities = [];    
 let showFavouritesOnly = false; 
+let selectedSpaceIds = new Set();
 
 
 const userEmail = document.getElementById("user-email");
@@ -29,6 +30,13 @@ const spaceList = document.getElementById("space-list");
 const emptyState = document.getElementById("empty-state");
 const emptyMessage = document.getElementById("empty-message");
 const emptyClearButton = document.getElementById("empty-clear-btn");
+const compareBar = document.getElementById("compare-bar");
+const compareCount = document.getElementById("compare-count");
+const compareButton = document.getElementById("compare-btn");
+const compareDialog = document.getElementById("compare-dialog");
+const compareCloseButton = document.getElementById("compare-close-btn");
+const compareTableHead = document.getElementById("compare-table-head");
+const compareTableBody = document.getElementById("compare-table-body");
 
 const filterView = document.getElementById("filter-view");
 const filterBackButton = document.getElementById("filter-back-btn");
@@ -195,11 +203,20 @@ function createCard(space, isFavourite) {
       '<ul class="amenity-list">' + amenitiesHtml + "</ul>" +
       tipHtml +
     "</div>" +
-    '<button type="button" class="card-arrow" aria-expanded="false" ' +
-    'aria-label="Show details for ' + space.name + '">&gt;</button>';
+    '<div class="card-footer">' +
+      '<label class="compare-option"><input type="checkbox" class="compare-checkbox" ' +
+      'aria-label="Compare ' + space.name + '" data-space-id="' + space.id + '"' +
+      (selectedSpaceIds.has(space.id) ? " checked" : "") +
+      (selectedSpaceIds.size === 2 && !selectedSpaceIds.has(space.id) ? " disabled" : "") +
+      '> Compare</label>' +
+      '<button type="button" class="card-arrow" aria-expanded="false" ' +
+      'aria-label="Show details for ' + space.name + '">&gt;</button>' +
+    "</div>";
 
   const image = card.querySelector("img");
   const star = card.querySelector(".fav-btn");
+  const compareOption = card.querySelector(".compare-option");
+  const compareCheckbox = card.querySelector(".compare-checkbox");
   const details = card.querySelector(".card-details");
   const arrow = card.querySelector(".card-arrow");
 
@@ -218,6 +235,21 @@ function createCard(space, isFavourite) {
     }
   });
 
+  compareOption.addEventListener("click", function (event) {
+    event.stopPropagation();
+  });
+  compareCheckbox.addEventListener("click", function (event) {
+    event.stopPropagation();
+  });
+  compareCheckbox.addEventListener("change", function () {
+    if (compareCheckbox.checked) {
+      selectedSpaceIds.add(space.id);
+    } else {
+      selectedSpaceIds.delete(space.id);
+    }
+    updateCompareControls();
+  });
+
   
   card.addEventListener("click", function (event) {
     if (details.contains(event.target)) {
@@ -230,6 +262,73 @@ function createCard(space, isFavourite) {
   });
 
   return card;
+}
+
+//compare location
+
+function updateCompareControls() {
+  const selectedCount = selectedSpaceIds.size;
+  compareBar.hidden = selectedCount !== 2;
+  compareCount.textContent = selectedCount + " spaces selected";
+
+  for (const checkbox of spaceList.querySelectorAll(".compare-checkbox")) {
+    checkbox.disabled = selectedCount === 2 &&
+      !selectedSpaceIds.has(checkbox.dataset.spaceId);
+  }
+}
+
+
+function openCompareDialog() {
+  const selectedSpaces = studySpaces.filter(function (space) {
+    return selectedSpaceIds.has(space.id);
+  });
+  if (selectedSpaces.length !== 2) {
+    return;
+  }
+
+  compareTableHead.textContent = "";
+  compareTableBody.textContent = "";
+  const headerRow = document.createElement("tr");
+  const featureHeading = document.createElement("th");
+  featureHeading.scope = "col";
+  featureHeading.textContent = "Feature";
+  headerRow.appendChild(featureHeading);
+  for (const space of selectedSpaces) {
+    const heading = document.createElement("th");
+    heading.scope = "col";
+    heading.textContent = space.name;
+    headerRow.appendChild(heading);
+  }
+  compareTableHead.appendChild(headerRow);
+
+  const features = [
+    ["Type", function (space) { return space.studyType; }],
+    ["Building", function (space) { return space.building; }],
+    ["Location", function (space) { return space.location; }],
+    ["Availability", function (space) { return space.available ? "Available" : "Unavailable"; }],
+    ["Capacity", function (space) { return space.capacity + " people"; }],
+    ["Activity", function (space) { return space.activity; }],
+    ["Noise", function (space) { return space.noise; }],
+    ["Lighting", function (space) { return getLightLabel(space.light); }],
+    ["Opening hours", function (space) { return space.hours; }],
+    ["Amenities", function (space) { return space.amenities.join(", "); }]
+  ];
+
+  for (const feature of features) {
+    const row = document.createElement("tr");
+    const label = document.createElement("th");
+    label.scope = "row";
+    label.textContent = feature[0];
+    row.appendChild(label);
+    for (const space of selectedSpaces) {
+      const cell = document.createElement("td");
+      cell.textContent = feature[1](space);
+      row.appendChild(cell);
+    }
+    compareTableBody.appendChild(row);
+  }
+
+  compareDialog.showModal();
 }
 
 
@@ -254,6 +353,8 @@ function showSpaces() {
       count = count + 1;
     }
   }
+
+  updateCompareControls();
 
   
   const isNarrowed = searchText !== "" || hasFilters() || showFavouritesOnly;
@@ -376,6 +477,7 @@ function clearAll() {
   selectedLights = [];
   selectedAmenities = [];
   showFavouritesOnly = false;
+  selectedSpaceIds.clear();
 
  
   searchInput.value = "";
@@ -424,6 +526,10 @@ function startApp() {
 
   amenitiesToggle.addEventListener("click", toggleAmenitiesList);
   amenitiesBox.addEventListener("change", updateAmenitiesSummary);
+  compareButton.addEventListener("click", openCompareDialog);
+  compareCloseButton.addEventListener("click", function () {
+    compareDialog.close();
+  });
 
   showSpaces(); 
 }
