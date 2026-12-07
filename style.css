@@ -18,8 +18,12 @@
 
 #submit-btn{
     margin: 20px;
-    border-radius:20px ;
-    padding:5px 30px;
+    padding: 5px 30px;
+    border: 2px solid #146c2e;
+    border-radius: 6px;
+    background-color: #bce8bf;
+    colour: #f1fff1;
+
 }
 
 #userEmail{
