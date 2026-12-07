@@ -1,0 +1,438 @@
+
+// localStorage
+const EMAIL_KEY = "studyspace_email";
+const FAVOURITES_KEY = "studyspace_favourites";
+
+
+let searchText = "";            
+let attendees = null;          
+let selectedSounds = [];        
+let selectedLights = [];        
+let selectedAmenities = [];    
+let showFavouritesOnly = false; 
+
+
+const userEmail = document.getElementById("user-email");
+const logoutButton = document.getElementById("logout-btn");
+const toolbar = document.getElementById("toolbar");
+const filtersButton = document.getElementById("filters-btn");
+const favouritesButton = document.getElementById("favourites-btn");
+const searchButton = document.getElementById("search-btn");
+const searchForm = document.getElementById("search-form");
+const searchInput = document.getElementById("search-input");
+
+const listView = document.getElementById("list-view");
+const resultsBar = document.getElementById("results-bar");
+const resultsCount = document.getElementById("results-count");
+const resetButton = document.getElementById("reset-btn");
+const spaceList = document.getElementById("space-list");
+const emptyState = document.getElementById("empty-state");
+const emptyMessage = document.getElementById("empty-message");
+const emptyClearButton = document.getElementById("empty-clear-btn");
+
+const filterView = document.getElementById("filter-view");
+const filterBackButton = document.getElementById("filter-back-btn");
+const filterForm = document.getElementById("filter-form");
+const filterSearchInput = document.getElementById("filter-search");
+const attendeesInput = document.getElementById("attendees-input");
+const soundChips = document.querySelectorAll("#sound-chips .chip");
+const lightChips = document.querySelectorAll("#light-chips .chip");
+const amenitiesToggle = document.getElementById("amenities-toggle");
+const amenitiesBox = document.getElementById("amenities-box");
+const amenitiesSummary = document.getElementById("amenities-summary");
+const amenitiesArrow = document.getElementById("amenities-arrow");
+const clearFiltersButton = document.getElementById("clear-filters-btn");
+
+
+const STAR_SVG =
+  '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+  '<path d="M12 2 C12.6 7.5 16.5 11.4 22 12 C16.5 12.6 12.6 16.5 12 22 ' +
+  'C11.4 16.5 7.5 12.6 2 12 C7.5 11.4 11.4 7.5 12 2 Z"/></svg>';
+
+
+//favs saved in local storage 
+function getFavourites() {
+  const saved = localStorage.getItem(FAVOURITES_KEY);
+  if (saved === null) {
+    return []; 
+  }
+  try {
+    return JSON.parse(saved);
+  } catch (error) {
+    return []; 
+  }
+}
+
+
+function toggleFavourite(spaceId) {
+  const favourites = getFavourites();
+  const position = favourites.indexOf(spaceId);
+
+  if (position === -1) {
+    favourites.push(spaceId);       
+  } else {
+    favourites.splice(position, 1); 
+  }
+
+  localStorage.setItem(FAVOURITES_KEY, JSON.stringify(favourites));
+}
+
+//Search and filter checks
+function matchesSearch(space) {
+  if (searchText === "") {
+    return true; 
+  }
+
+  const allText = [
+    space.name, space.type, space.building, space.location,
+    space.studyType, space.activity, space.noise, space.light,
+    getLightLabel(space.light), space.description,
+    space.amenities.join(" ")
+  ].join(" ").toLowerCase();
+
+  const words = searchText.toLowerCase().split(" ");
+  for (const word of words) {
+    if (word !== "" && !allText.includes(word)) {
+      return false; 
+    }
+  }
+  return true;
+}
+
+
+function matchesFilters(space) {
+ 
+  if (attendees !== null) {
+    if (attendees === 1 && space.studyType !== "solo") {
+      return false;
+    }
+    if (attendees > 1 && space.studyType !== "group") {
+      return false;
+    }
+    if (attendees > space.capacity) {
+      return false; 
+    }
+  }
+
+
+  if (selectedSounds.length > 0 && !selectedSounds.includes(space.noise)) {
+    return false;
+  }
+  if (selectedLights.length > 0 && !selectedLights.includes(space.light)) {
+    return false;
+  }
+
+  
+  for (const amenity of selectedAmenities) {
+    if (!space.amenities.includes(amenity)) {
+      return false;
+    }
+  }
+
+  return true; 
+}
+
+
+function hasFilters() {
+  return attendees !== null ||
+    selectedSounds.length > 0 ||
+    selectedLights.length > 0 ||
+    selectedAmenities.length > 0;
+}
+
+
+function getLightLabel(light) {
+  if (light === "natural") return "natural light";
+  if (light === "dim") return "dim light";
+  return light;
+}
+
+
+
+function createCard(space, isFavourite) {
+  const card = document.createElement("article");
+  card.className = "card";
+
+  //tags: solo/group, how busy, noise, lighting
+  const tags = [space.studyType, space.activity, space.noise, getLightLabel(space.light)];
+  let tagsHtml = "";
+  for (const tag of tags) {
+    tagsHtml += '<li class="tag">' + tag + "</li>";
+  }
+
+  // Bullet list of amenities for the expanded part
+  let amenitiesHtml = "";
+  for (const amenity of space.amenities) {
+    amenitiesHtml += "<li>" + amenity + "</li>";
+  }
+
+  const availableText = space.available ? "available" : "unavailable";
+  const tipHtml = space.tip ? '<p class="tip">Tip: ' + space.tip + "</p>" : "";
+
+  //details hidden until the card is clicked
+  card.innerHTML =
+    '<div class="card-header">' +
+      "<div>" +
+        '<h2 class="card-title">' + space.name + "</h2>" +
+        '<p class="card-subtitle">' + space.type + "</p>" +
+      "</div>" +
+      '<span class="tag">' + availableText + "</span>" +
+    "</div>" +
+    '<div class="card-body">' +
+      '<div class="image-wrap">' +
+        '<div class="image-box"><span>image</span>' +
+        '<img src="' + space.image + '" alt="' + space.name + '"></div>' +
+        '<button type="button" class="fav-btn" aria-label="Save ' + space.name + ' to favourites">' +
+        STAR_SVG + "</button>" +
+      "</div>" +
+      '<ul class="tag-panel">' + tagsHtml + "</ul>" +
+    "</div>" +
+    '<div class="card-details" hidden>' +
+      "<h3>About this space</h3><p>" + space.description + "</p>" +
+      "<h3>Location</h3><p>" + space.building + " – " + space.location + "</p>" +
+      "<h3>Study environment</h3><p>" + space.environment + "</p>" +
+      "<h3>Opening hours</h3><p>" + space.hours + "</p>" +
+      "<h3>Seating</h3><p>" + space.seating + "</p>" +
+      "<h3>Facilities and amenities</h3>" +
+      '<ul class="amenity-list">' + amenitiesHtml + "</ul>" +
+      tipHtml +
+    "</div>" +
+    '<button type="button" class="card-arrow" aria-expanded="false" ' +
+    'aria-label="Show details for ' + space.name + '">&gt;</button>';
+
+  const image = card.querySelector("img");
+  const star = card.querySelector(".fav-btn");
+  const details = card.querySelector(".card-details");
+  const arrow = card.querySelector(".card-arrow");
+
+
+
+ 
+  star.classList.toggle("is-fav", isFavourite);
+  star.addEventListener("click", function (event) {
+    event.stopPropagation(); 
+    toggleFavourite(space.id);
+    star.classList.toggle("is-fav"); 
+
+    
+    if (showFavouritesOnly) {
+      showSpaces();
+    }
+  });
+
+  
+  card.addEventListener("click", function (event) {
+    if (details.contains(event.target)) {
+      return; 
+    }
+    const isOpen = !details.hidden;
+    details.hidden = isOpen;                       
+    card.classList.toggle("is-open", !isOpen);     
+    arrow.setAttribute("aria-expanded", String(!isOpen));
+  });
+
+  return card;
+}
+
+
+
+// works out which spaces to show and draws them
+function showSpaces() {
+  const favourites = getFavourites();
+  let count = 0;
+
+  spaceList.innerHTML = ""; 
+
+  for (const space of studySpaces) {
+    const isFavourite = favourites.includes(space.id);
+
+    const isMatch =
+      matchesSearch(space) &&
+      matchesFilters(space) &&
+      (!showFavouritesOnly || isFavourite);
+
+    if (isMatch) {
+      spaceList.appendChild(createCard(space, isFavourite));
+      count = count + 1;
+    }
+  }
+
+  
+  const isNarrowed = searchText !== "" || hasFilters() || showFavouritesOnly;
+  resultsBar.hidden = !isNarrowed;
+  resultsCount.textContent = count + (count === 1 ? " result found" : " results found");
+
+  
+  favouritesButton.classList.toggle("is-active", showFavouritesOnly);
+  favouritesButton.setAttribute("aria-pressed", String(showFavouritesOnly));
+
+  
+  emptyState.hidden = count !== 0;
+  if (showFavouritesOnly && favourites.length === 0) {
+    emptyMessage.textContent = "You haven't saved any favourites yet. Tap the star on a study space to save it.";
+  } else {
+    emptyMessage.textContent = "No study spaces match. Try different keywords or fewer filters.";
+  }
+}
+
+
+function toggleSearchBar() {
+  searchForm.hidden = !searchForm.hidden;
+  if (!searchForm.hidden) {
+    searchInput.focus();
+  }
+}
+
+
+function handleSearchTyping() {
+  searchText = searchInput.value.trim();
+  showSpaces();
+}
+
+function openFilters() {
+  filterSearchInput.value = searchText; 
+  listView.hidden = true;
+  toolbar.hidden = true;
+  searchForm.hidden = true;
+  filterView.hidden = false;
+}
+
+function closeFilters() {
+  filterView.hidden = true;
+  listView.hidden = false;
+  toolbar.hidden = false;
+  searchForm.hidden = searchText === ""; 
+}
+
+function toggleFavouritesView() {
+  showFavouritesOnly = !showFavouritesOnly;
+  showSpaces();
+}
+
+
+
+
+function toggleChip(chip) {
+  const isOn = chip.getAttribute("aria-pressed") === "true";
+  chip.setAttribute("aria-pressed", String(!isOn));
+}
+
+
+function getSelectedChips(chips) {
+  const values = [];
+  for (const chip of chips) {
+    if (chip.getAttribute("aria-pressed") === "true") {
+      values.push(chip.dataset.value);
+    }
+  }
+  return values;
+}
+
+
+function getCheckedAmenities() {
+  const values = [];
+  const boxes = amenitiesBox.querySelectorAll("input");
+  for (const box of boxes) {
+    if (box.checked) {
+      values.push(box.value);
+    }
+  }
+  return values;
+}
+
+
+function updateAmenitiesSummary() {
+  const count = getCheckedAmenities().length;
+  amenitiesSummary.textContent = count === 0 ? "Select amenities" : count + " selected";
+}
+
+function toggleAmenitiesList() {
+  amenitiesBox.hidden = !amenitiesBox.hidden;
+  amenitiesToggle.setAttribute("aria-expanded", String(!amenitiesBox.hidden));
+  amenitiesArrow.textContent = amenitiesBox.hidden ? "▼" : "▲";
+}
+
+
+function applyFilters(event) {
+  event.preventDefault(); 
+
+  const number = parseInt(attendeesInput.value, 10);
+  attendees = isNaN(number) || number < 1 ? null : number;
+
+  selectedSounds = getSelectedChips(soundChips);
+  selectedLights = getSelectedChips(lightChips);
+  selectedAmenities = getCheckedAmenities();
+
+  searchText = filterSearchInput.value.trim();
+  searchInput.value = searchText;
+
+  closeFilters();
+  showSpaces();
+}
+
+
+function clearAll() {
+  searchText = "";
+  attendees = null;
+  selectedSounds = [];
+  selectedLights = [];
+  selectedAmenities = [];
+  showFavouritesOnly = false;
+
+ 
+  searchInput.value = "";
+  filterSearchInput.value = "";
+  attendeesInput.value = "";
+  for (const chip of soundChips) { chip.setAttribute("aria-pressed", "false"); }
+  for (const chip of lightChips) { chip.setAttribute("aria-pressed", "false"); }
+  for (const box of amenitiesBox.querySelectorAll("input")) { box.checked = false; }
+  updateAmenitiesSummary();
+
+  showSpaces();
+}
+
+
+function logout() {
+  localStorage.removeItem(EMAIL_KEY); 
+  window.location.href = "index.html";
+}
+
+
+function startApp() {
+  userEmail.textContent = localStorage.getItem(EMAIL_KEY);
+
+  logoutButton.addEventListener("click", logout);
+  filtersButton.addEventListener("click", openFilters);
+  favouritesButton.addEventListener("click", toggleFavouritesView);
+  searchButton.addEventListener("click", toggleSearchBar);
+  searchInput.addEventListener("input", handleSearchTyping);
+  searchForm.addEventListener("submit", function (event) {
+    event.preventDefault(); 
+  });
+
+  filterBackButton.addEventListener("click", closeFilters);
+  filterForm.addEventListener("submit", applyFilters);
+  clearFiltersButton.addEventListener("click", clearAll);
+  resetButton.addEventListener("click", clearAll);
+  emptyClearButton.addEventListener("click", clearAll);
+
+  
+  for (const chip of soundChips) {
+    chip.addEventListener("click", function () { toggleChip(chip); });
+  }
+  for (const chip of lightChips) {
+    chip.addEventListener("click", function () { toggleChip(chip); });
+  }
+
+  amenitiesToggle.addEventListener("click", toggleAmenitiesList);
+  amenitiesBox.addEventListener("change", updateAmenitiesSummary);
+
+  showSpaces(); 
+}
+
+
+if (localStorage.getItem(EMAIL_KEY) === null) {
+  window.location.replace("index.html");
+} else {
+  startApp();
+}

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>StudySpace Home</title>
+  <title>StudySpace – Home</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,7 +16,7 @@
       </div>
       <h1 class="app-title">Study Space</h1>
 
-      <!-- Nav Bar -->
+      <!-- nav bar -->
       <nav id="toolbar" class="toolbar" aria-label="Main controls">
         <button type="button" id="filters-btn" class="toolbar-btn">Filters</button>
         <button type="button" id="favourites-btn" class="toolbar-btn" aria-pressed="false">Fav ✦</button>
@@ -25,14 +25,14 @@
     </header>
 
     <main>
-      <!-- Search bar-->
+      <!-- Search bar -->
       <form id="search-form" class="search-bar" hidden>
         <label for="search-input" class="visually-hidden">Search study spaces</label>
         <input type="search" id="search-input" class="text-input"
                placeholder="Search by name, building or keyword">
       </form>
 
-      <!-- results and card locations  -->
+      <!-- results and cards  -->
       <section id="list-view">
         <div id="results-bar" class="results-bar" hidden>
           <button type="button" id="reset-btn" class="back-btn"
@@ -46,11 +46,9 @@
           <p id="empty-message"></p>
           <button type="button" id="empty-clear-btn" class="small-btn">Show all study spaces</button>
         </div>
-
-
       </section>
 
-      <!-- filters -->
+      <!-- filter -->
       <section id="filter-view" class="filter-panel" hidden>
         <div class="filter-header">
           <button type="button" id="filter-back-btn" class="back-btn" aria-label="Close filters">⬅</button>
@@ -113,7 +111,7 @@
     </main>
   </div>
 
-  <!-- data.js must come first: app.js uses the studySpaces list from it -->
+  
   <script src="scripts/data.js"></script>
   <script src="scripts/app.js"></script>
 </body>
