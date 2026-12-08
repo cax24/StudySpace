@@ -1,4 +1,3 @@
-
 // localStorage
 const EMAIL_KEY = "studyspace_email";
 const FAVOURITES_KEY = "studyspace_favourites";
@@ -107,13 +106,17 @@ function matchesSearch(space) {
 }
 
 
+
 function matchesFilters(space) {
- 
+  const studyType = space.studyType.toLowerCase(); 
+  const noise = space.noise.toLowerCase();         
+  const light = space.light.toLowerCase();         
+
   if (attendees !== null) {
-    if (attendees === 1 && space.studyType !== "solo") {
+    if (attendees === 1 && !studyType.startsWith("solo")) {
       return false;
     }
-    if (attendees > 1 && space.studyType !== "group") {
+    if (attendees > 1 && !studyType.startsWith("group")) {
       return false;
     }
     if (attendees > space.capacity) {
@@ -121,22 +124,29 @@ function matchesFilters(space) {
     }
   }
 
-
-  if (selectedSounds.length > 0 && !selectedSounds.includes(space.noise)) {
-    return false;
-  }
-  if (selectedLights.length > 0 && !selectedLights.includes(space.light)) {
+  if (selectedSounds.length > 0 && !selectedSounds.includes(noise)) {
     return false;
   }
 
-  
+  if (selectedLights.length > 0) {
+    let lightMatches = false;
+    for (const choice of selectedLights) {
+      if (light.startsWith(choice)) {   
+        lightMatches = true;
+      }
+    }
+    if (!lightMatches) {
+      return false;
+    }
+  }
+
   for (const amenity of selectedAmenities) {
     if (!space.amenities.includes(amenity)) {
       return false;
     }
   }
 
-  return true; 
+  return true;
 }
 
 
@@ -368,7 +378,7 @@ function showSpaces() {
   
   emptyState.hidden = count !== 0;
   if (showFavouritesOnly && favourites.length === 0) {
-    emptyMessage.textContent = "You haven't saved any favourites yet. Tap the star on a study space to save it.";
+    emptyMessage.textContent = "You haven't saved any favourites yet. Tap the heart on a study space to save it.";
   } else {
     emptyMessage.textContent = "No study spaces match. Try different keywords or fewer filters.";
   }
